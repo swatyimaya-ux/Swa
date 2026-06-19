@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biography | Liquid Glass UI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b16;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #f8f9fe;
+      --muted: #cbd1e2;
+      --accent: #79c7ff;
+      --accent-soft: rgba(121, 199, 255, 0.18);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(121, 199, 255, 0.16), transparent 22%),
+                  radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.08), transparent 16%),
+                  linear-gradient(180deg, #0d1220 0%, #05070d 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      overflow: hidden;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(121, 199, 255, 0.24), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.12), transparent 22%);
+      pointer-events: none;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .avatar {
+      width: 106px;
+      height: 106px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 80px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .profile-info h1 {
+      font-size: clamp(2rem, 2.6vw, 2.6rem);
+      letter-spacing: -0.03em;
+    }
+
+    .profile-info p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 46rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      background: rgba(121, 199, 255, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .about {
+      display: grid;
+      gap: 1.2rem;
+      padding: 1.3rem 1.5rem;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .about h2 {
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .about p {
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 1rem;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .button {
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: rgb(255, 255, 255);
+      border-color: rgb(255, 255, 255);
+    }
+
+    @media (max-width: 640px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <div class="card-content">
+      <div class="profile">
+        <div class="avatar">
+          <img src="swa.jfif" alt="Profile photo" />
+        </div>
+        <div class="profile-info">
+          <span class="badge">Creative Designer</span>
+          <h1>swaty</h1>
+          <p>Digital storyteller, product designer, and UI enthusiast crafting thoughtful experiences with clean layouts, subtle motion, and modern glass-inspired visuals.</p>
+        </div>
+      </div>
+
+      <div class="about">
+        <h2>Biography</h2>
+        <p>Jordan blends art and technology to build accessible interfaces with a calm, minimal aesthetic. They have over 6 years of experience designing web products, branding systems, and immersive landing pages for modern teams.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>6+</strong>
+          <span>Years experience</span>
+        </div>
+        <div class="stat">
+          <strong>40+</strong>
+          <span>Projects shipped</span>
+        </div>
+        <div class="stat">
+          <strong>120k</strong>
+          <span>Happy users</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="#">Download CV</a>
+        <a class="button" href="#">Contact</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
